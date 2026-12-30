@@ -85,7 +85,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .pref-chip svg { width: 15px; height: 15px; }
 .live { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line);
   background: var(--panel); font-size: 12.5px; color: var(--text-2); white-space: nowrap; }
-.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--save); box-shadow: 0 0 0 0 rgba(52, 211, 153, .6); animation: pulse 2s infinite; }
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--save); }
 .pulse.warn { background: var(--urgent); animation: none; }
 .pulse.off { background: var(--danger); animation: none; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); } 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); } }
@@ -98,7 +98,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 30px 0 12px; }
 .section-head h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .1px; }
 .section-head .link { color: var(--accent); font-size: 13px; font-weight: 500; }
-.eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); font-weight: 600; }
+.eyebrow { font-size: 12px; letter-spacing: .2px; color: var(--muted); font-weight: 600; }
 
 /* ---------- category cards ---------- */
 .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -175,7 +175,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 
 .tag {
   display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
-  background: rgba(8, 12, 24, .72); border: 1px solid rgba(255,255,255,.08); color: var(--text-2); backdrop-filter: blur(6px); white-space: nowrap;
+  background: rgba(8, 12, 24, .72); border: 1px solid rgba(255,255,255,.08); color: var(--text-2); white-space: nowrap;
 }
 .tag svg { width: 12px; height: 12px; }
 .tag.err { background: rgba(244, 63, 94, .85); color: #fff; border-color: transparent; }
@@ -216,7 +216,7 @@ select:focus, input:focus { border-color: var(--accent); }
 .drawer .hero .h { position: absolute; left: 24px; right: 24px; bottom: 14px; z-index: 1; }
 .drawer .hero h2 { margin: 6px 0 0; font-family: var(--serif); font-weight: 400; font-size: 36px; line-height: 1.05; }
 .drawer .sec { padding: 0 24px; margin-top: 22px; }
-.drawer .sec h4 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: 1.1px; color: var(--muted); font-weight: 600; }
+.drawer .sec h4 { margin: 0 0 10px; font-size: 13px; letter-spacing: .1px; color: var(--muted); font-weight: 600; }
 .price-box { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--line); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
 .price-box > div { background: var(--panel); padding: 12px 14px; }
 .price-box .k { font-size: 11.5px; color: var(--muted); }
@@ -253,7 +253,7 @@ select:focus, input:focus { border-color: var(--accent); }
 
 /* ---------- tables / settings ---------- */
 .table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.table th { text-align: left; font-weight: 600; color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .8px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.table th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; letter-spacing: .1px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
 .table td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .table tr:last-child td { border-bottom: 0; }
 .status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; }
@@ -383,7 +383,7 @@ pre.body { white-space: pre-wrap; font: 12.5px/1.5 var(--sans); color: var(--tex
   padding: 10px 16px; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 13.5px; }
 .lrow:last-child { border-bottom: 0; }
 .lrow:hover { background: var(--panel-2); }
-.lrow.head { cursor: default; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.lrow.head { cursor: default; font-size: 12px; letter-spacing: .1px; color: var(--muted); }
 .lrow.head:hover { background: none; }
 .lrow .r { text-align: right; justify-self: end; }
 .lrow .rt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
