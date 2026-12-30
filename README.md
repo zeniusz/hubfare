@@ -226,6 +226,16 @@ bypasses authentication, CAPTCHAs or bot protection.
 
 ---
 
+## Design polish
+
+A review pass against common "AI-generated look" tells, using the [unslop](https://github.com/heydamir/unslop) skill (CC-BY-4.0, by Damir Sokolovsky). Layout, data and screens are unchanged. What changed in `frontend/styles.css`:
+
+- **Still live dot.** The "live" status dot no longer pulses forever. It is a static dot, so the screen stays calm.
+- **Quieter labels.** Eyebrows, table headers and the drawer's section titles used uppercase with wide tracking. They are now sentence case with normal spacing.
+- **No blur on tags.** Tag chips use a solid background instead of a backdrop blur.
+
+Kept on purpose: the dark gradient scrims behind destination photos, which keep the text readable. Still to do: a browser review of the deal list and the drawer on desktop and phone.
+
 ## License
 
 MIT – see [LICENSE](LICENSE).
