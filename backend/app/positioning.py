@@ -6,7 +6,7 @@ Vilnius, Warsaw, Riga):
 * departs from a home hub ............ no extra cost
 * departs within NEARBY_KM of a hub .. "nearby" – reachable by train/bus, no flight added
 * departs further away (e.g. Stockholm → Thailand) .. the cheapest return flight
-  hub ⇄ departure airport is added, and the deal is scored on the combined total.
+  hub to departure airport is added, and the deal is scored on the combined total.
 
 Positioning fares come from the Travelpayouts Data API (refreshed twice a day, no network
 calls during scoring). Without a token, a distance-based estimate is used and labelled
@@ -127,7 +127,7 @@ def plan(s, origin_code: str, origin_codes: list[str] | None = None, long_haul: 
                 gname = ORIGIN_PLACES[gateway].name if gateway in ORIGIN_PLACES else gateway
                 cand["gateway_name"] = gname
                 cand["flight_price"] = cand["price"]
-                cand["note"] = (f"Return flight {cand['hub_name']} ⇄ {gname} "
+                cand["note"] = (f"Return flight {cand['hub_name']} to {gname} "
                                 f"{'≈ ' if cand['estimated'] else ''}€{cand['price']} on a separate ticket")
                 if cand.get("date_matched"):
                     cand["note"] += f" – {cand['connection'] or 'matched to your dates'} ({cand['airline']})"

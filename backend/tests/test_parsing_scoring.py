@@ -289,7 +289,7 @@ def test_booking_links_unwrapped_from_affiliate_redirect():
     links = extract_links(html)
     assert len(links) == 1
     assert links[0]["url"].startswith("https://www.skyscanner.at/transport/flights/vie/mru/261125/261209/")
-    assert links[0]["label"] == "VIE → MRU · 25 Nov – 9 Dec" and links[0]["from_post"]
+    assert links[0]["label"] == "VIE to MRU · 25 Nov – 9 Dec" and links[0]["from_post"]
 
 
 def test_built_search_links_for_route_and_connection():
@@ -300,7 +300,7 @@ def test_built_search_links_for_route_and_connection():
                         {"mode": "flight", "hub": "VNO", "gateway": "ARN"})
     sites = [l["site"] for l in links]
     assert sites.count("Skyscanner") == 2 and "Google Flights" in sites and "Aviasales" in sites
-    assert links[-1]["label"] == "Connecting flight VNO → ARN · 2027-02-14"
+    assert links[-1]["label"] == "Connecting flight VNO to ARN · 2027-02-14"
     day_before = build_links(["ARN"], "PEK", "2027-02-14", "2027-02-28", {"mode": "flight", "hub": "VNO", "gateway": "ARN",
                              "conn_depart": "2027-02-13", "conn_return": "2027-03-01"})
     assert "/vno/arn/270213/270301/" in day_before[-1]["url"]

@@ -214,7 +214,7 @@ def fetch_travelpayouts_special(p: ProviderDef, hubs: list[str]) -> tuple[list[R
                 trip = "return" if ret else "one_way"
                 items.append(RawItem(
                     p.key, ext, link,
-                    f"{origin} → {dest.name}: €{float(price):.0f} {'return' if ret else 'one-way'} – Aviasales special offer",
+                    f"{origin} to {dest.name}: €{float(price):.0f} {'return' if ret else 'one-way'} – Aviasales special offer",
                     t.get("title") or "", None, "", origin,
                     structured={"origin": origin, "dest_key": dest.key, "price": float(price), "currency": "EUR",
                                 "depart_date": dep, "return_date": ret, "airline": t.get("airline", ""),
@@ -227,7 +227,7 @@ def fetch_travelpayouts_special(p: ProviderDef, hubs: list[str]) -> tuple[list[R
 
 def fetch_travelpayouts_calendar(p: ProviderDef, hubs: list[str], targets: list[str],
                                  months: list[str]) -> tuple[list[RawItem], int]:
-    """Cheapest day per month for hub → destination (return trips), via the grouped-prices calendar."""
+    """Cheapest day per month for hub to destination (return trips), via the grouped-prices calendar."""
     if not TRAVELPAYOUTS_TOKEN:
         raise LookupError("needs_credentials")
     from .geo import IATA_TO_DEST
@@ -261,7 +261,7 @@ def fetch_travelpayouts_calendar(p: ProviderDef, hubs: list[str], targets: list[
                     ext = hashlib.sha1(f"cal{origin}{dst}{dep}{ret}".encode()).hexdigest()
                     items.append(RawItem(
                         p.key, ext, link,
-                        f"{origin} → {dest.name}: €{float(t['price']):.0f} return – cheapest day in {month}",
+                        f"{origin} to {dest.name}: €{float(t['price']):.0f} return – cheapest day in {month}",
                         f"{t.get('transfers', 0)} stop(s) out, {t.get('return_transfers', 0)} back",
                         None, "", origin,
                         structured={"origin": origin, "dest_key": dest.key, "price": float(t["price"]), "currency": "EUR",
@@ -301,7 +301,7 @@ def fetch_travelpayouts(p: ProviderDef, origins: list[str]) -> tuple[list[RawIte
                 ext = hashlib.sha1(f"{origin}{t.get('destination')}{dep}{ret}".encode()).hexdigest()
                 items.append(RawItem(
                     p.key, ext, link,
-                    f"{origin} → {dest.name}: €{t['price']:.0f} return with {t.get('airline', '')}",
+                    f"{origin} to {dest.name}: €{t['price']:.0f} return with {t.get('airline', '')}",
                     f"{t.get('transfers', 0)} stop(s) out, {t.get('return_transfers', 0)} back",
                     None, "", origin,
                     structured={"origin": origin, "dest_key": dest.key, "price": float(t["price"]), "currency": "EUR",

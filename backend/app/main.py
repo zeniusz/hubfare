@@ -364,7 +364,7 @@ def save_offer(oid: int):
             for w in exists:
                 s.delete(w)
             return {"saved": False}
-        s.add(WatchItem(kind="offer", label=f"{o.origin_label} → {o.dest_label}", value={"offer_id": oid}))
+        s.add(WatchItem(kind="offer", label=f"{o.origin_label} to {o.dest_label}", value={"offer_id": oid}))
         return {"saved": True}
 
 

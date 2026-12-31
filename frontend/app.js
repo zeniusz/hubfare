@@ -97,7 +97,6 @@ function tags(d) {
   const t = [];
   if (d.error_flag !== "none") t.push(`<span class="tag err">${ic("zap")}${d.error_flag === "suspected_source" ? "Error fare" : "Possible error"}</span>`);
   if (d.last_minute) t.push(`<span class="tag lm">${ic("clock")}Last minute</span>`);
-  if (d.is_new) t.push('<span class="tag new">New</span>');
   if (d.cabin && d.cabin !== "economy") t.push(`<span class="tag">${d.cabin[0].toUpperCase() + d.cabin.slice(1)}</span>`);
   if (d.subtype === "cruise") t.push(d.trip_kind === "fly_cruise_package" ? `<span class="tag prot">${ic("shield")}Fly & cruise package</span>` : '<span class="tag">Cruise + own flights</span>');
   return t.join("");
@@ -118,11 +117,11 @@ function facts(d) {
 }
 function routeLine(d) {
   const pos = d.positioning, dest = `${esc(d.dest)}${d.dest_country && d.dest_country !== d.dest ? ", " + esc(d.dest_country) : ""}`;
-  if (pos && pos.mode === "flight") return `<span class="hub">${esc(pos.hub_name)}</span> → ${esc(d.origin_label)} → ${dest}`;
-  if (pos && pos.mode === "nearby") return `<span class="hub">${esc(pos.hub_name)}</span> · train → ${esc(d.origin_label)} → ${dest}`;
+  if (pos && pos.mode === "flight") return `<span class="hub">${esc(pos.hub_name)}</span> – ${esc(d.origin_label)} – ${dest}`;
+  if (pos && pos.mode === "nearby") return `<span class="hub">${esc(pos.hub_name)}</span> · train – ${esc(d.origin_label)} – ${dest}`;
   if (d.origin === "EU*" && d.subtype === "cruise") return `${dest} <span class="muted">· flights to the port from your hub included</span>`;
   if (d.origin === "EU*") return `${dest} <span class="muted">· departure airport not specified</span>`;
-  return `${esc(d.origin_label)} → ${dest}`;
+  return `${esc(d.origin_label)} – ${dest}`;
 }
 // one price everywhere (cards, list, drawer, sorting): the whole trip from your home city – computed by the API
 const total = (d) => d.total || d.home_total || (d.subtype === "cruise" && d.trip_total ? d.trip_total : d.price);
@@ -224,11 +223,11 @@ async function viewOverview(v) {
         <div class="price-line"><span class="price num">${eur(total(b))}</span>
           <span class="was num">${eur(b.reference)}</span>
           <span style="color:var(--save);font-weight:600">−${Math.round(b.discount)}%</span></div>
-        <div class="facts"><span><b style="color:var(--text)">${b.score}/100</b> ${esc(b.band)}</span><span>${esc(b.provider_name)}</span><span>Seen ${ago(b.last_seen_at)}</span></div>
+        <div class="facts"><span><b style="color:var(--text)">${b.score}/100</b> ${esc(b.band)}</span></div>
       </div></article>` : `<div class="panel empty">No qualifying deals yet – the worker is scanning sources.</div>`;
   const exp = o.expiring.length ? o.expiring.map((d) => miniRow(d, d.urgency.label)).join("") : '<div class="empty">Nothing urgent right now.</div>';
-  const latest = o.latest.length ? `<div class="grid compact">${o.latest.map((d) => dealCard(d, true)).join("")}</div>` : '<div class="panel empty">No exceptional deals in the last scans.</div>';
-  const drops = o.price_drops.length ? o.price_drops.map((d) => miniRow(d, `Dropped from ${eur(d.previous)} → ${eur(d.price)}`)).join("") :
+  const latest = o.latest.length ? `<div class="grid compact">${o.latest.slice(0, 5).map((d) => dealCard(d, true)).join("")}</div>` : '<div class="panel empty">No exceptional deals in the last scans.</div>';
+  const drops = o.price_drops.length ? o.price_drops.map((d) => miniRow(d, `Dropped from ${eur(d.previous)} to ${eur(d.price)}`)).join("") :
     '<div class="empty">No price drops detected yet. Prices are re-checked on every scan.</div>';
   const m = o.monitoring;
   v.innerHTML = `
@@ -241,7 +240,7 @@ async function viewOverview(v) {
     <div class="section-head"><h2>Recent price drops</h2></div>
     <div>
       <div class="panel side-list">${drops}</div>
-      ${!m.worker_running ? `<div class="notice warn" style="margin-top:12px">New deals are paused – the scanner isn't running. See Settings → Monitoring status.</div>` : ""}
+      ${!m.worker_running ? `<div class="notice warn" style="margin-top:12px">New deals are paused – the scanner isn't running. See Settings, Monitoring status.</div>` : ""}
     </div>`;
   bindCards(v);
 }
@@ -254,12 +253,7 @@ const CAT_FILTERS = {
 };
 async function viewCategory(v, cat) {
   const meta = CAT_META[cat];
-  const subs = {
-    flight: "Suspected error fares, exceptional long-haul discounts and premium cabins from European airports",
-    package: "Complete holidays with flights + accommodation. Prices are per person unless stated; total for two shown on each card",
-    cruise: "Ranked by the complete trip cost: cruise fare + flights to the port + fees, transfers and a pre-cruise night",
-  };
-  setTitle(NAV.find((n) => n.cat === cat).label, subs[cat]);
+  setTitle(NAV.find((n) => n.cat === cat).label);
   const f = state.filters[cat] || (state.filters[cat] = { sort: "score" });
   const regions = (state.regions ||= (await api("/settings")).regions);
   const chips = CAT_FILTERS[cat].map(([k, l, i]) => {
@@ -335,7 +329,7 @@ async function openDeal(id) {
   dr.innerHTML = `
     <div class="hero" ${bg(d.image, d.dest)}><button class="icon-btn close" id="dr-close" aria-label="Close">${ic("x")}</button>
       <div class="h"><div style="display:flex;gap:6px;flex-wrap:wrap">${tags(d)}</div><h2>${esc(d.dest)}</h2>
-      <div class="muted" style="color:var(--text-2)">${esc(d.origin_label)} → ${esc(d.dest)}${d.dest_country !== d.dest ? ", " + esc(d.dest_country) : ""} · ${CAT_META[d.category].label}</div></div></div>
+      <div class="muted" style="color:var(--text-2)">${esc(d.origin_label)} – ${esc(d.dest)}${d.dest_country !== d.dest ? ", " + esc(d.dest_country) : ""} · ${CAT_META[d.category].label}</div></div></div>
     <div class="sec">${flagNotice}${urg}
       <div class="price-box" style="margin-top:${flagNotice || urg ? 12 : 0}px">
         <div><div class="k">${tc ? "Complete trip" : "Price"}</div><div class="v num">${eur(mainPrice)}</div><div class="k">${tc ? "Cruise fare " + eur(d.price) : basis}</div></div>
@@ -407,7 +401,7 @@ function closeDeal() { $("#drawer").classList.remove("open"); $("#drawer").setAt
 
 /* ------------------------------------------------------------------ saved */
 async function viewSaved(v) {
-  setTitle("Saved Deals", "Offers you bookmarked. Expired offers stay here so you can compare later");
+  setTitle("Saved Deals");
   const r = await api("/saved");
   v.innerHTML = r.offers.length ? `<div class="grid" id="list">${r.offers.map((d) => dealCard(d)).join("")}</div>` :
     `<div class="panel empty">No saved deals yet. Open any deal and press <b>Save</b>.</div>`;
@@ -417,7 +411,7 @@ async function viewSaved(v) {
 /* ------------------------------------------------------------------ alerts */
 const CAT_OPTS = [["flight", "Flights"], ["package", "Holiday packages"], ["cruise", "Cruises + flights"], ["error_fare", "Error fares only"], ["last_minute", "Last minute only"]];
 async function viewAlerts(v) {
-  setTitle("Alerts", "High-priority deals are sent instantly; everything else that matches arrives in one daily digest");
+  setTitle("Alerts");
   const [a, s, n] = await Promise.all([api("/alerts"), api("/settings"), api("/notifications?limit=30")]);
   const chs = Object.entries(a.channels);
   const describe = (r) => [
@@ -510,7 +504,7 @@ function ruleForm(a, s, r, v) {
 
 /* ------------------------------------------------------------------ settings */
 async function viewSettings(v) {
-  setTitle("Settings", "Departure airports, what counts as exceptional, and the data sources being monitored");
+  setTitle("Settings");
   const s = await api("/settings");
   const p = s.preferences;
   renderMonitoring(s.monitoring);

@@ -57,7 +57,7 @@ def format_offer(o: Offer) -> tuple[str, str]:
     flag = {"suspected_source": "SUSPECTED ERROR FARE", "suspected_statistical": "POSSIBLE PRICING ERROR (unconfirmed)"}.get(o.error_fare_flag)
     head = flag or ("EXCEPTIONAL TRAVEL DEAL" if o.deal_score >= 85 else "TRAVEL DEAL")
     title = f"{head} — {o.deal_score}/100"
-    lines = [title, f"{o.origin_label} → {o.dest_label}"]
+    lines = [title, f"{o.origin_label} to {o.dest_label}"]
     if o.subtype == "package":
         what = f"{o.nights or '?'} nights with return flights and accommodation"
     elif o.subtype == "cruise":
@@ -73,14 +73,14 @@ def format_offer(o: Offer) -> tuple[str, str]:
         lines.append(f"Estimated complete trip: €{b['trip_cost']['total_pp']:,.0f} per person")
     pos = b.get("positioning") or {}
     if pos.get("mode") == "flight" and o.subtype != "cruise":
-        lines.append(f"+ {'≈' if pos.get('estimated') else ''}€{pos['price']} return flight {pos['hub_name']} ⇄ {pos.get('gateway_name', '')} "
+        lines.append(f"+ {'≈' if pos.get('estimated') else ''}€{pos['price']} return flight {pos['hub_name']} to {pos.get('gateway_name', '')} "
                      f"(separate ticket) = €{o.price_eur + pos['price']:,.0f} from {pos['hub_name']}")
     elif pos.get("mode") == "nearby":
         lines.append(f"Departure is {pos['km']} km from {pos['hub_name']} (train/bus)")
     lines.append(f"Typical comparable price from your hub: €{o.reference_price:,.0f}")
     lines.append(f"Estimated savings: €{o.savings_eur:,.0f} ({o.discount_pct:.0f}%)")
     if o.travel_window or o.depart_date:
-        lines.append(f"Travel: {o.depart_date or o.travel_window}" + (f" → {o.return_date}" if o.return_date else ""))
+        lines.append(f"Travel: {o.depart_date or o.travel_window}" + (f" to {o.return_date}" if o.return_date else ""))
     if o.live_status == "confirmed":
         lines.append(f"Live airline price confirmed: €{o.live_price_eur:,.0f} ({o.live_detail})")
     if o.stars:
@@ -267,7 +267,7 @@ def send_daily_digest() -> dict:
             lines = [f"HubFare daily digest — {len(matched)} new deal(s) for “{r.name}”", ""]
             for o in matched:
                 total = (o.score_breakdown or {}).get("effective_total") or o.price_eur
-                lines.append(f"• {o.deal_score}/100  {o.origin_label} → {o.dest_label}  €{total:,.0f}  "
+                lines.append(f"• {o.deal_score}/100  {o.origin_label} to {o.dest_label}  €{total:,.0f}  "
                              f"(typ. €{o.reference_price:,.0f})  {o.source_url}")
             jobs.append((r.id, f"digest:{utcnow():%Y-%m-%d}", r.channels or ["inapp"], f"HubFare digest: {len(matched)} new deals",
                          "\n".join(lines), len(matched)))

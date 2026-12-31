@@ -44,7 +44,7 @@ def _site(url: str) -> str | None:
 
 
 def _unwrap(url: str) -> str:
-    """Affiliate redirects (…?u=https%3A%2F%2Fwww.skyscanner…) → the real search URL."""
+    """Affiliate redirects (…?u=https%3A%2F%2Fwww.skyscanner…) to the real search URL."""
     url = _html.unescape(url)
     for _ in range(2):
         q = parse_qs(urlparse(url).query)
@@ -63,7 +63,7 @@ def _label_from_skyscanner(url: str) -> str:
     o, d, out, back = m.groups()
     fmt = lambda s: f"{int(s[4:6])} {['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(s[2:4]) - 1]}" if s else ""
     dates = f" · {fmt(out)}" + (f" – {fmt(back)}" if back else "") if out else ""
-    return f"{o.upper()} → {d.upper()}{dates}"
+    return f"{o.upper()} to {d.upper()}{dates}"
 
 
 class _Anchors(HTMLParser):
@@ -160,7 +160,7 @@ def build_links(origins: list[str], dst: str, dep: str = "", ret: str = "", conn
     """Search links for each departure airport (and the connecting leg from your hub)."""
     links = []
     for org in [o for o in origins if o and not o.endswith("*")][:max_routes]:
-        label = f"{org} → {dst}" + (f" · {dep[:10]}" + (f" – {ret[:10]}" if ret else "") if dep else " · any dates")
+        label = f"{org} to {dst}" + (f" · {dep[:10]}" + (f" – {ret[:10]}" if ret else "") if dep else " · any dates")
         links.append({"site": "Skyscanner", "label": label, "url": skyscanner_url(org, dst, dep, ret)})
         links.append({"site": "Google Flights", "label": label, "url": google_url(org, dst, dep, ret)})
         if dep:
@@ -169,13 +169,13 @@ def build_links(origins: list[str], dst: str, dep: str = "", ret: str = "", conn
         h, g = connection["hub"], connection["gateway"]
         # the connecting ticket may leave the day before / come back the day after (hotel night)
         cdep, cret = connection.get("conn_depart") or dep, connection.get("conn_return") or ret
-        links.append({"site": "Skyscanner", "label": f"Connecting flight {h} → {g}" + (f" · {cdep[:10]}" if cdep else ""),
+        links.append({"site": "Skyscanner", "label": f"Connecting flight {h} to {g}" + (f" · {cdep[:10]}" if cdep else ""),
                       "connection": True, "url": skyscanner_url(h, g, cdep, cret)})
     return links
 
 
 def for_origin(links: list[dict], code: str) -> list[dict]:
-    """Searches for this departure airport first (post links are labelled 'VIE → MRU · …')."""
+    """Searches for this departure airport first (post links are labelled 'VIE to MRU · …')."""
     return sorted(links or [], key=lambda l: not (l.get("label") or "").upper().startswith(code.upper()))
 
 
