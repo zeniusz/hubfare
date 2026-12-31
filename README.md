@@ -228,6 +228,7 @@ bypasses authentication, CAPTCHAs or bot protection.
 
 ## Design polish
 
+- Shorter deal cards with a small score badge; calmer hero.
 - Emoji removed from the dashboard, alerts and this README.
 - Explanatory grey text beside headings removed.
 - Still status dot, sentence-case labels, no blur on tags.
