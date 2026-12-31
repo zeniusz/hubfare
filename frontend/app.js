@@ -140,15 +140,15 @@ function dealCard(d, compact = false) {
   const ref = d.subtype === "cruise" && sp ? `Cruise ${eur(sp.fare)} + ${sp.flights_included ? "flights included" : `flights ${eur(sp.flights)}`} + fees ${eur(sp.extras)}${d.home_total && pos && pos.price ? ` + ${pos.estimated ? "≈" : ""}${eur(pos.price)} to ${esc(pos.gateway_name || "the departure airport")}` : ""} · typical ${eur(d.reference)}` :
     d.subtype === "cruise" ? `Cruise fare ${eur(d.price)} · typical trip ${eur(d.reference)}` :
     d.price_for_two && !d.home_total ? `${eur(d.price_for_two)} for 2 · typical ${eur(d.reference)}` : `typical ${eur(d.reference)}`;
+  const breakdown = d.home_total && pos && pos.price && d.subtype !== "cruise" ? `${eur(main - pos.price * (d.price_basis === "total" ? 2 : 1))} deal + ${pos.estimated ? "≈" : ""}${eur(pos.price)} ${pos.mode === "nearby" ? "train/bus" : pos.hotel ? "flight + hotel night" : "flight"} · ` : "";
   return `<article class="panel deal" data-id="${d.id}" tabindex="0">
     <div class="ph" ${bg(d.image, d.dest)}><div class="tags">${tags(d)}</div><div class="dest">${esc(d.dest)}</div></div>
     <div class="body">
-      <div class="from">${routeLine(d)}</div>
+      <div class="head"><div class="from">${routeLine(d)}</div>${scoreBadge(d.score)}</div>
       ${compact ? "" : facts(d)}
       <div class="row">
         <div><div class="price num">${eur(main)}<small>${mainLabel}</small></div>
-        <div class="ref">${d.home_total && pos && pos.price && d.subtype !== "cruise" ? `${eur(main - pos.price * (d.price_basis === "total" ? 2 : 1))} deal + ${pos.estimated ? "≈" : ""}${eur(pos.price)} ${pos.mode === "nearby" ? "train/bus" : pos.hotel ? "flight + hotel night" : "flight"} · ` : ""}${ref}${d.savings > 0 ? ` · <b>save ${eur(d.savings)}</b>` : ""}${d.shared_price ? `<div class="shared">${sharedNote(d)}</div>` : ""}</div></div>
-        ${scoreBadge(d.score)}
+        <div class="ref" title="${esc(breakdown + ref)}">typical ${eur(d.reference)}${d.savings > 0 ? ` · <b>save ${eur(d.savings)}</b>` : ""}${d.shared_price ? `<div class="shared">${sharedNote(d)}</div>` : ""}</div></div>
       </div>
       ${compact ? "" : `<div class="foot"><span>${esc(d.provider_name)}</span><span>${d.urgency.level === "high" ? `<span style="color:var(--urgent)">${esc(d.urgency.label)}</span>` : "seen " + ago(d.last_seen_at)}</span></div>`}
     </div></article>`;
@@ -218,7 +218,7 @@ async function viewOverview(v) {
   const best = b ? `<article class="panel best" data-id="${b.id}">
       <div class="bg" ${bg(b.image, b.dest)}></div>
       <div class="inner">
-        <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag flat">Best opportunity</span>${tags(b)}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag flat">Best opportunity</span>${tags(b).split(/(?<=<\/span>)(?=<span)/)[0] || ""}</div>
         <div><h3>${esc(b.dest)}</h3><div class="route">${routeLine(b)} · ${CAT_META[b.category].label}</div></div>
         ${facts(b)}
         <div class="price-line"><span class="price num">${eur(total(b))}</span>
