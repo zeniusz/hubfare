@@ -67,7 +67,7 @@ def _urgency(o: Offer) -> dict:
     age_h = ((utcnow() - (o.published_at or o.first_seen_at)).total_seconds()) / 3600
     window_h = scanner.EXPIRY_DAYS.get(o.subtype, 14) * 24
     if o.error_fare_flag != "none":
-        return {"level": "high", "label": "Error fares usually disappear within hours"}
+        return {"level": "high", "label": "Short-lived"}
     if b.get("last_minute"):
         return {"level": "high", "label": "Last-minute – limited availability"}
     if o.deal_score >= 90:

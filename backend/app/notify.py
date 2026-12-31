@@ -54,8 +54,8 @@ def _ago(dt) -> str:
 
 def format_offer(o: Offer) -> tuple[str, str]:
     b = o.score_breakdown or {}
-    flag = {"suspected_source": "🚨 SUSPECTED ERROR FARE", "suspected_statistical": "🚨 POSSIBLE PRICING ERROR (unconfirmed)"}.get(o.error_fare_flag)
-    head = flag or ("🚨 EXCEPTIONAL TRAVEL DEAL" if o.deal_score >= 85 else "✈️ TRAVEL DEAL")
+    flag = {"suspected_source": "SUSPECTED ERROR FARE", "suspected_statistical": "POSSIBLE PRICING ERROR (unconfirmed)"}.get(o.error_fare_flag)
+    head = flag or ("EXCEPTIONAL TRAVEL DEAL" if o.deal_score >= 85 else "TRAVEL DEAL")
     title = f"{head} — {o.deal_score}/100"
     lines = [title, f"{o.origin_label} → {o.dest_label}"]
     if o.subtype == "package":
@@ -82,7 +82,7 @@ def format_offer(o: Offer) -> tuple[str, str]:
     if o.travel_window or o.depart_date:
         lines.append(f"Travel: {o.depart_date or o.travel_window}" + (f" → {o.return_date}" if o.return_date else ""))
     if o.live_status == "confirmed":
-        lines.append(f"✅ Live airline price confirmed: €{o.live_price_eur:,.0f} ({o.live_detail})")
+        lines.append(f"Live airline price confirmed: €{o.live_price_eur:,.0f} ({o.live_detail})")
     if o.stars:
         lines.append(f"Hotel: {o.stars}-star")
     if o.board:

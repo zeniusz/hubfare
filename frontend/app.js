@@ -118,8 +118,8 @@ function facts(d) {
 }
 function routeLine(d) {
   const pos = d.positioning, dest = `${esc(d.dest)}${d.dest_country && d.dest_country !== d.dest ? ", " + esc(d.dest_country) : ""}`;
-  if (pos && pos.mode === "flight") return `<span class="hub">${esc(pos.hub_name)}</span> ✈ ${esc(d.origin_label)} → ${dest}`;
-  if (pos && pos.mode === "nearby") return `<span class="hub">${esc(pos.hub_name)}</span> 🚆 ${esc(d.origin_label)} → ${dest}`;
+  if (pos && pos.mode === "flight") return `<span class="hub">${esc(pos.hub_name)}</span> → ${esc(d.origin_label)} → ${dest}`;
+  if (pos && pos.mode === "nearby") return `<span class="hub">${esc(pos.hub_name)}</span> · train → ${esc(d.origin_label)} → ${dest}`;
   if (d.origin === "EU*" && d.subtype === "cruise") return `${dest} <span class="muted">· flights to the port from your hub included</span>`;
   if (d.origin === "EU*") return `${dest} <span class="muted">· departure airport not specified</span>`;
   return `${esc(d.origin_label)} → ${dest}`;
@@ -199,7 +199,7 @@ function bindCards(root) {
 
 /* ------------------------------------------------------------------ overview */
 async function viewOverview(v) {
-  setTitle("Overview", "What the scanners found for you – only offers that beat typical prices");
+  setTitle("Overview");
   v.innerHTML = `<div class="cat-grid">${[0, 1, 2].map(() => '<div class="skeleton" style="height:76px"></div>').join("")}</div>
     <div class="ov-row"><div class="skeleton" style="height:300px"></div><div class="skeleton" style="height:300px"></div></div>`;
   const o = await api("/overview");
@@ -236,7 +236,7 @@ async function viewOverview(v) {
     <div class="ov-row">${best}
       <div class="panel side-list"><div class="head"><h3>Last-minute &amp; short-lived</h3><span class="muted" style="font-size:12px">${o.expiring.length}</span></div>${exp}</div>
     </div>
-    <div class="section-head"><h2>Latest exceptional deals</h2><span class="muted" style="font-size:12.5px">${o.relevant_count} of ${o.total_count} active deals depart from your airports or markets${o.unresolved_count ? ` · ${o.unresolved_count} without a departure airport are kept out of the top lists` : ""}</span></div>
+    <div class="section-head"><h2>Latest exceptional deals</h2></div>
     ${latest}
     <div class="section-head"><h2>Recent price drops</h2></div>
     <div>
@@ -437,7 +437,7 @@ async function viewAlerts(v) {
         <div class="acts"><button class="switch ${r.enabled ? "on" : ""}" data-toggle="${r.id}" aria-label="Enable"></button><button class="btn small ghost" data-edit="${r.id}">Edit</button><button class="btn small ghost danger" data-del="${r.id}">Delete</button></div></div>`).join("") || '<div class="empty">No alert rules yet.</div>'}
     </div>
     <div id="rule-form"></div>
-    <div class="section-head"><h2>Notification channels</h2><span class="muted" style="font-size:12.5px">Credentials are read from environment variables – never stored in the browser</span></div>
+    <div class="section-head"><h2>Notification channels</h2></div>
     <div class="ch-list">${chs.map(([k, c]) => `<label class="ch"><input type="checkbox" value="${k}" ${k === "inapp" ? "checked" : ""} ${c.configured ? "" : "disabled"}>
       <div><div>${esc(c.label)}</div><div class="sub">${c.configured ? '<span style="color:var(--save)">Configured</span>' : "Needs " + esc(c.needs)}</div></div></label>`).join("")}</div>
     <div style="display:flex;gap:10px;margin-top:12px;align-items:center;flex-wrap:wrap">
@@ -537,14 +537,14 @@ async function viewSettings(v) {
           <dt>Infrastructure cost</dt><dd>${esc(s.costs.infra_note)}</dd><dt>API costs</dt><dd>${esc(s.costs.api_note)}</dd></dl>
       </div>
     </div>
-    <div class="section-head"><h2>Departure airports</h2><span class="muted" style="font-size:12.5px">Click to toggle. Deals from enabled airports are prioritised and used by the flight API scanner.</span></div>
+    <div class="section-head"><h2>Departure airports</h2></div>
     <div class="panel card-pad">${Object.entries(groups).map(([g, list]) => `<div class="eyebrow" style="margin:4px 0 8px">${g}</div><div class="airports" style="margin-bottom:14px">${list.map((a) => `<button class="ap ${a.enabled ? "on" : ""}" data-ap="${a.iata}" data-on="${a.enabled}"><b>${a.iata}</b>${esc(a.city)}${a.custom ? " ·" : ""}</button>`).join("")}</div>`).join("")}
       <div class="form-grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr));align-items:end">
         <label class="field">IATA code<input type="text" id="ap-iata" maxlength="4" placeholder="e.g. PLQ"></label>
         <label class="field">City<input type="text" id="ap-city" placeholder="Palanga"></label>
         <label class="field">Country (ISO-2)<input type="text" id="ap-cc" maxlength="2" placeholder="LT"></label>
         <button class="btn small" id="ap-add" style="height:34px">Add airport</button></div></div>
-    <div class="section-head"><h2>Data sources</h2><span class="muted" style="font-size:12.5px">Only permitted feeds &amp; official APIs. Intervals ≥ 30 min.</span></div>
+    <div class="section-head"><h2>Data sources</h2></div>
     <div class="panel" style="overflow-x:auto"><table class="table responsive"><thead><tr><th>Source</th><th>Status</th><th>Last success</th><th>Next scan</th><th>Active / collected</th><th>Interval</th><th>API calls (month)</th><th></th></tr></thead><tbody>
       ${s.providers.map((x) => `<tr><td><div style="font-weight:600">${esc(x.name)}${x.priority ? ' <span class="tag flat" style="height:18px">priority</span>' : ""}</div><div class="muted" style="font-size:12px">${esc(x.notes)}</div>${x.error ? `<div style="color:var(--danger);font-size:12px">${esc(x.error.slice(0, 140))}</div>` : ""}</td>
         <td><span class="status ${x.status}">${esc(x.status.replace("_", " "))}</span></td><td>${ago(x.last_success)}</td><td>${x.enabled ? until(x.next_run) : "disabled"}</td>
@@ -554,7 +554,7 @@ async function viewSettings(v) {
         <td style="white-space:nowrap"><button class="switch ${x.enabled ? "on" : ""}" data-pen="${x.key}" data-on="${x.enabled}" aria-label="Enable source"></button>
           <button class="btn small ghost" data-scan="${x.key}" title="Scan now">${ic("refresh")}</button></td></tr>`).join("")}
     </tbody></table></div>
-    <div class="section-head"><h2>Researched but not connected</h2><span class="muted" style="font-size:12.5px">Not scraped – they block automated access or need a commercial agreement</span></div>
+    <div class="section-head"><h2>Researched but not connected</h2></div>
     <div class="panel">${s.unavailable.map((u) => `<div class="src-row" style="border-bottom:1px solid var(--line);padding:11px 16px"><span style="font-weight:500">${esc(u.name)}</span><span class="muted" style="text-align:right;max-width:60%">${esc(u.reason)}</span></div>`).join("")}</div>`;
   $("#p-only").onclick = (e) => e.currentTarget.classList.toggle("on");
   $("#p-save").onclick = async () => {

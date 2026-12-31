@@ -36,27 +36,27 @@ Preferences → Automated scanning → Parse & normalise (EUR) → De-duplicate 
 
 | Area | Status |
 |---|---|
-| Live data: 8 RSS deal sources (Fly4free EN/PL, Travel-Dealz, TravelFree.info, HolidayPirates, Urlaubspiraten, Wakacyjni Piraci, Makalius) | ✅ **Implemented & tested with live data** (≈110 real offers per full scan on 13 Nov 2026) |
-| Multilingual deal parser (EN/PL/DE/LT/IT) → origin, destination, price, currency, nights, stars, board, cabin, baggage, cruise port | ✅ Implemented, unit-tested on real headlines |
-| Currency conversion (ECB daily reference rates) | ✅ Live |
-| Deal-scoring engine with transparent breakdown, price history, cross-airport comparison | ✅ Implemented |
-| Cruise complete-trip cost model | ✅ Implemented (fees, transfers and hotel are documented estimates) |
-| Persistent worker (APScheduler) with per-source intervals, retries, health tracking, expiry, link verification, daily re-scoring | ✅ Implemented & running |
-| De-duplication across sources, price-change detection, price history | ✅ Implemented |
-| Destination photography (feed images, else Wikipedia/Wikimedia Commons) | ✅ Live |
-| Dashboard: Overview, Flight Deals, Holiday Packages, Cruises + Flights, Saved, Alerts, Settings; Cards/List view; phone bottom navigation | ✅ Implemented, responsive |
-| **Search & book**: direct Skyscanner / Google Flights / Aviasales searches for every flight deal – the exact searches linked in the original post (affiliate redirects removed) plus searches built from the route and dates | ✅ Implemented & tested on live posts |
-| Aviasales "special offers" (abnormally low fares) from your home hubs | 🔑 Implemented, needs `TRAVELPAYOUTS_TOKEN` |
-| **From [airport]** picker on every deal page: all deals re-priced as trips from the airport you choose – no dates needed | ✅ Implemented |
-| Whole-month fare calendars (cheapest day per month) from your hubs to 24 long-haul destinations; same-day self-transfer connections with ≥ 3 h between separate tickets | 🔑 Implemented, needs `TRAVELPAYOUTS_TOKEN` (tested with recorded API responses) |
-| Every deal priced from your home hub (Vienna, Vilnius, Warsaw, Riga): train/bus to nearby airports, connecting flight (+ hotel night for long-haul) to far ones, matched to the deal's dates when Travelpayouts is connected | ✅ Implemented (estimates until a Travelpayouts token is added) |
-| Alerts: rules by airport / destination region / category / max price / min score / nights / cabin; instant vs daily digest; never sends twice | ✅ Implemented |
-| In-app + browser notifications | ✅ Working without setup |
-| Telegram, Email (SMTP), ntfy mobile push, webhook | 🔑 Implemented, **needs your credentials** in `.env` (not tested end-to-end here) |
-| WhatsApp (Meta Cloud API), Facebook Messenger | 🔑 Implemented against the official APIs, **needs an approved Business/Page app** |
-| **Flights:** Aviasales Data API via Travelpayouts — real fares per departure airport, any destination, with dates. Flight posts from deal blogs (TravelFree.info, Fly4free…) are shown too (`RSS_FLIGHTS=true`) | 🔑 Implemented, **needs a free `TRAVELPAYOUTS_TOKEN`** — not tested without a token |
-| **Live airline price check:** Duffel API re-searches the best flight deals (score ≥ 75) with the airlines before alerting; cards show "Live price confirmed" / "Now €X" / "No seats". Alerts skip deals the airline no longer sells at that price. A fresh live price **replaces** the cached one and the deal is re-scored. Defaults: 10 checks/day, score ≥ 85. Duffel is built for booking apps; confirm with Duffel that a search-only monitor is acceptable before using a live token | 🔑 Implemented, **needs `DUFFEL_TOKEN`** — parsing unit-tested, not tested against the live API |
-| Tour-operator feeds (Novaturas, Tez Tour, Join UP!, TUI, ITAKA, Rainbow, …) | ⛔ No public API/feed; needs affiliate/partner agreements (see `docs/SOURCES.md`) |
+| Live data: 8 RSS deal sources (Fly4free EN/PL, Travel-Dealz, TravelFree.info, HolidayPirates, Urlaubspiraten, Wakacyjni Piraci, Makalius) | **Implemented & tested with live data** (≈110 real offers per full scan on 13 Nov 2026) |
+| Multilingual deal parser (EN/PL/DE/LT/IT) → origin, destination, price, currency, nights, stars, board, cabin, baggage, cruise port | Implemented, unit-tested on real headlines |
+| Currency conversion (ECB daily reference rates) | Live |
+| Deal-scoring engine with transparent breakdown, price history, cross-airport comparison | Implemented |
+| Cruise complete-trip cost model | Implemented (fees, transfers and hotel are documented estimates) |
+| Persistent worker (APScheduler) with per-source intervals, retries, health tracking, expiry, link verification, daily re-scoring | Implemented & running |
+| De-duplication across sources, price-change detection, price history | Implemented |
+| Destination photography (feed images, else Wikipedia/Wikimedia Commons) | Live |
+| Dashboard: Overview, Flight Deals, Holiday Packages, Cruises + Flights, Saved, Alerts, Settings; Cards/List view; phone bottom navigation | Implemented, responsive |
+| **Search & book**: direct Skyscanner / Google Flights / Aviasales searches for every flight deal – the exact searches linked in the original post (affiliate redirects removed) plus searches built from the route and dates | Implemented & tested on live posts |
+| Aviasales "special offers" (abnormally low fares) from your home hubs | Needs key: Implemented, needs `TRAVELPAYOUTS_TOKEN` |
+| **From [airport]** picker on every deal page: all deals re-priced as trips from the airport you choose – no dates needed | Implemented |
+| Whole-month fare calendars (cheapest day per month) from your hubs to 24 long-haul destinations; same-day self-transfer connections with ≥ 3 h between separate tickets | Needs key: Implemented, needs `TRAVELPAYOUTS_TOKEN` (tested with recorded API responses) |
+| Every deal priced from your home hub (Vienna, Vilnius, Warsaw, Riga): train/bus to nearby airports, connecting flight (+ hotel night for long-haul) to far ones, matched to the deal's dates when Travelpayouts is connected | Implemented (estimates until a Travelpayouts token is added) |
+| Alerts: rules by airport / destination region / category / max price / min score / nights / cabin; instant vs daily digest; never sends twice | Implemented |
+| In-app + browser notifications | Working without setup |
+| Telegram, Email (SMTP), ntfy mobile push, webhook | Needs key: Implemented, **needs your credentials** in `.env` (not tested end-to-end here) |
+| WhatsApp (Meta Cloud API), Facebook Messenger | Needs key: Implemented against the official APIs, **needs an approved Business/Page app** |
+| **Flights:** Aviasales Data API via Travelpayouts — real fares per departure airport, any destination, with dates. Flight posts from deal blogs (TravelFree.info, Fly4free…) are shown too (`RSS_FLIGHTS=true`) | Needs key: Implemented, **needs a free `TRAVELPAYOUTS_TOKEN`** — not tested without a token |
+| **Live airline price check:** Duffel API re-searches the best flight deals (score ≥ 75) with the airlines before alerting; cards show "Live price confirmed" / "Now €X" / "No seats". Alerts skip deals the airline no longer sells at that price. A fresh live price **replaces** the cached one and the deal is re-scored. Defaults: 10 checks/day, score ≥ 85. Duffel is built for booking apps; confirm with Duffel that a search-only monitor is acceptable before using a live token | Needs key: Implemented, **needs `DUFFEL_TOKEN`** — parsing unit-tested, not tested against the live API |
+| Tour-operator feeds (Novaturas, Tez Tour, Join UP!, TUI, ITAKA, Rainbow, …) | Not available: No public API/feed; needs affiliate/partner agreements (see `docs/SOURCES.md`) |
 | Demo data | **None.** Everything in the database comes from live sources |
 
 Deliberately **not** built (per product brief): flight search, booking, stand-alone hotel deals,
@@ -228,13 +228,11 @@ bypasses authentication, CAPTCHAs or bot protection.
 
 ## Design polish
 
-A review pass against common "AI-generated look" tells, using the [unslop](https://github.com/heydamir/unslop) skill (CC-BY-4.0, by Damir Sokolovsky). Layout, data and screens are unchanged. What changed in `frontend/styles.css`:
+- Emoji removed from the dashboard, alerts and this README.
+- Explanatory grey text beside headings removed.
+- Still status dot, sentence-case labels, no blur on tags.
 
-- **Still live dot.** The "live" status dot no longer pulses forever. It is a static dot, so the screen stays calm.
-- **Quieter labels.** Eyebrows, table headers and the drawer's section titles used uppercase with wide tracking. They are now sentence case with normal spacing.
-- **No blur on tags.** Tag chips use a solid background instead of a backdrop blur.
-
-Kept on purpose: the dark gradient scrims behind destination photos, which keep the text readable. Still to do: a browser review of the deal list and the drawer on desktop and phone.
+Guided by the [unslop](https://github.com/heydamir/unslop) skill (CC-BY-4.0, by Damir Sokolovsky).
 
 ## License
 
