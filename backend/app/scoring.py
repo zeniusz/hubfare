@@ -68,7 +68,7 @@ def prior_reference(x: ScoreInput) -> tuple[float, list[str]]:
     nights = x.nights or 7
     if x.subtype == "flight":
         ref = r["ref_return"]
-        why.append(f"typical return fare Europe → {r['label']}: €{ref}")
+        why.append(f"typical return fare Europe to {r['label']}: €{ref}")
         of = ORIGIN_FACTOR.get(x.origin_country, 1.0)
         if of != 1.0:
             ref *= of

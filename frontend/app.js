@@ -53,11 +53,11 @@ const ic = (n) => `<svg viewBox="0 0 24 24">${I[n] || ""}</svg>`;
 
 const NAV = [
   { id: "overview", label: "Overview", icon: "overview" },
-  { id: "flights", label: "Flight Deals", icon: "flight", cat: "flight" },
-  { id: "packages", label: "Holiday Packages", icon: "package", cat: "package" },
-  { id: "cruises", label: "Cruises + Flights", icon: "cruise", cat: "cruise" },
+  { id: "flights", label: "Flights", icon: "flight", cat: "flight" },
+  { id: "packages", label: "Packages", icon: "package", cat: "package" },
+  { id: "cruises", label: "Cruises", icon: "cruise", cat: "cruise" },
   { sep: true },
-  { id: "saved", label: "Saved Deals", icon: "saved" },
+  { id: "saved", label: "Saved", icon: "saved" },
   { id: "alerts", label: "Alerts", icon: "alerts" },
   { id: "settings", label: "Settings", icon: "settings" },
 ];
@@ -117,11 +117,11 @@ function facts(d) {
 }
 function routeLine(d) {
   const pos = d.positioning, dest = `${esc(d.dest)}${d.dest_country && d.dest_country !== d.dest ? ", " + esc(d.dest_country) : ""}`;
-  if (pos && pos.mode === "flight") return `<span class="hub">${esc(pos.hub_name)}</span> – ${esc(d.origin_label)} – ${dest}`;
-  if (pos && pos.mode === "nearby") return `<span class="hub">${esc(pos.hub_name)}</span> · train – ${esc(d.origin_label)} – ${dest}`;
+  if (pos && pos.mode === "flight") return `<span class="hub">${esc(pos.hub_name)}</span> via ${esc(d.origin_label)} to ${dest}`;
+  if (pos && pos.mode === "nearby") return `<span class="hub">${esc(pos.hub_name)}</span>, train to ${esc(d.origin_label)}, then ${dest}`;
   if (d.origin === "EU*" && d.subtype === "cruise") return `${dest} <span class="muted">· flights to the port from your hub included</span>`;
   if (d.origin === "EU*") return `${dest} <span class="muted">· departure airport not specified</span>`;
-  return `${esc(d.origin_label)} – ${dest}`;
+  return `${esc(d.origin_label)} to ${dest}`;
 }
 // one price everywhere (cards, list, drawer, sorting): the whole trip from your home city – computed by the API
 const total = (d) => d.total || d.home_total || (d.subtype === "cruise" && d.trip_total ? d.trip_total : d.price);
@@ -172,7 +172,7 @@ function bookingSection(d) {
   return `<div class="sec"><h4>Search &amp; book</h4>
     <div class="book-list">${top.map(row).join("")}</div>
     ${rest.length ? `<details class="more-links"><summary>${rest.length} more searches (other dates, cities and sites)</summary><div class="book-list">${rest.map(row).join("")}</div></details>` : ""}
-    <div class="muted" style="font-size:11.5px;margin-top:8px">Opens a live search – the advertised price may have changed. HubFare never books anything.</div></div>`;
+    <div class="muted" style="font-size:12.5px;margin-top:8px">Opens a live search – the advertised price may have changed. HubFare never books anything.</div></div>`;
 }
 function listRow(d) {
   const when = d.depart_date ? `${fmtDate(d.depart_date)} – ${fmtDate(d.return_date)}` : d.nights ? `${d.nights} nights` : esc((d.travel_window || "flexible").slice(0, 24));
@@ -217,7 +217,7 @@ async function viewOverview(v) {
   const best = b ? `<article class="panel best" data-id="${b.id}">
       <div class="bg" ${bg(b.image, b.dest)}></div>
       <div class="inner">
-        <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag flat">Best opportunity</span>${tags(b).split(/(?<=<\/span>)(?=<span)/)[0] || ""}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">${tags(b).split(/(?<=<\/span>)(?=<span)/)[0] || ""}</div>
         <div><h3>${esc(b.dest)}</h3><div class="route">${routeLine(b)} · ${CAT_META[b.category].label}</div></div>
         ${facts(b)}
         <div class="price-line"><span class="price num">${eur(total(b))}</span>
@@ -227,8 +227,7 @@ async function viewOverview(v) {
       </div></article>` : `<div class="panel empty">No qualifying deals yet – the worker is scanning sources.</div>`;
   const exp = o.expiring.length ? o.expiring.map((d) => miniRow(d, d.urgency.label)).join("") : '<div class="empty">Nothing urgent right now.</div>';
   const latest = o.latest.length ? `<div class="grid compact">${o.latest.slice(0, 5).map((d) => dealCard(d, true)).join("")}</div>` : '<div class="panel empty">No exceptional deals in the last scans.</div>';
-  const drops = o.price_drops.length ? o.price_drops.map((d) => miniRow(d, `Dropped from ${eur(d.previous)} to ${eur(d.price)}`)).join("") :
-    '<div class="empty">No price drops detected yet. Prices are re-checked on every scan.</div>';
+  const drops = o.price_drops.map((d) => miniRow(d, `Dropped from ${eur(d.previous)} to ${eur(d.price)}`)).join("");
   const m = o.monitoring;
   v.innerHTML = `
     <div class="cat-grid">${cats}</div>
@@ -237,9 +236,8 @@ async function viewOverview(v) {
     </div>
     <div class="section-head"><h2>Latest exceptional deals</h2></div>
     ${latest}
-    <div class="section-head"><h2>Recent price drops</h2></div>
+    ${drops ? `<div class="section-head"><h2>Recent price drops</h2></div><div class="panel side-list">${drops}</div>` : ""}
     <div>
-      <div class="panel side-list">${drops}</div>
       ${!m.worker_running ? `<div class="notice warn" style="margin-top:12px">New deals are paused – the scanner isn't running. See Settings, Monitoring status.</div>` : ""}
     </div>`;
   bindCards(v);
@@ -329,7 +327,7 @@ async function openDeal(id) {
   dr.innerHTML = `
     <div class="hero" ${bg(d.image, d.dest)}><button class="icon-btn close" id="dr-close" aria-label="Close">${ic("x")}</button>
       <div class="h"><div style="display:flex;gap:6px;flex-wrap:wrap">${tags(d)}</div><h2>${esc(d.dest)}</h2>
-      <div class="muted" style="color:var(--text-2)">${esc(d.origin_label)} – ${esc(d.dest)}${d.dest_country !== d.dest ? ", " + esc(d.dest_country) : ""} · ${CAT_META[d.category].label}</div></div></div>
+      <div class="muted" style="color:var(--text-2)">${esc(d.origin_label)} to ${esc(d.dest)}${d.dest_country !== d.dest ? ", " + esc(d.dest_country) : ""} · ${CAT_META[d.category].label}</div></div></div>
     <div class="sec">${flagNotice}${urg}
       <div class="price-box" style="margin-top:${flagNotice || urg ? 12 : 0}px">
         <div><div class="k">${tc ? "Complete trip" : "Price"}</div><div class="v num">${eur(mainPrice)}</div><div class="k">${tc ? "Cruise fare " + eur(d.price) : basis}</div></div>
@@ -367,7 +365,7 @@ async function openDeal(id) {
       <dt>Link verified</dt><dd>${d.last_verified_at ? `${ago(d.last_verified_at)} – ${esc(d.link_status)}` : "pending"}</dd>
     </dl>
     <p class="muted" style="font-size:12.5px;margin-top:12px">${esc(d.title)}</p></div>
-    <div class="sec"><h4>Price history – ${esc(d.dest)}</h4>${d.history.length > 1 ? '<div class="chart" id="hist-chart"></div>' : `<div class="notice">History builds up with every scan. ${d.history.length} observation so far for this destination.</div>`}</div>
+    <div class="sec"><h4>Price history for ${esc(d.dest)}</h4>${d.history.length > 1 ? '<div class="chart" id="hist-chart"></div>' : `<div class="notice">History builds up with every scan. ${d.history.length} observation so far for this destination.</div>`}</div>
     ${d.comparables.length ? `<div class="sec"><h4>Same destination, other offers</h4><div class="breakdown">${d.comparables.map((c) => `<div class="line"><span>${esc(c.origin)} <span class="muted">· ${esc(c.provider)}${c.duplicate ? " · duplicate" : ""}</span></span><span class="num">${eur(c.price)} <span class="muted">· ${c.score}</span></span></div>`).join("")}</div></div>` : ""}
     ${d.also_seen_at.length ? `<div class="sec"><h4>Also published by</h4><div class="breakdown">${d.also_seen_at.map((x) => `<div class="line"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.provider)}</a><span>${eur(x.price)}</span></div>`).join("")}</div></div>` : ""}
     <div class="cta-row">
@@ -377,7 +375,7 @@ async function openDeal(id) {
         : `<a class="btn primary" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">View offer at ${esc(d.provider_name)} ${ic("ext")}</a>`}
       <button class="btn" id="dr-save">${ic("saved")}${d.saved ? "Saved" : "Save"}</button>
     </div>
-    <p class="muted" style="font-size:11.5px;padding:0 24px 24px;margin:0">HubFare never books or pays for anything. Always confirm the final price, baggage and fees with the provider.</p>`;
+    <p class="muted" style="font-size:12.5px;padding:0 24px 24px;margin:0">HubFare never books or pays for anything. Always confirm the final price, baggage and fees with the provider.</p>`;
   $("#dr-close").onclick = closeDeal;
   dr.querySelectorAll("[data-open]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openDeal(+a.dataset.open); }));
   $("#dr-save").onclick = async () => { const r = await api(`/offers/${id}/save`, { method: "POST" }); $("#dr-save").innerHTML = ic("saved") + (r.saved ? "Saved" : "Save"); toast(r.saved ? "Saved to your deals" : "Removed from saved"); };
@@ -528,7 +526,7 @@ async function viewSettings(v) {
         <div class="section-head" style="margin-top:0"><h2>Monitoring status</h2><span class="status ${s.monitoring.state === "ok" ? "ok" : "failing"}">${s.monitoring.state}</span></div>
         <dl class="kv"><dt>Background worker</dt><dd>${s.monitoring.worker_running ? "Running" : "Not running"} · heartbeat ${ago(s.monitoring.worker_heartbeat)}</dd>
           <dt>Last successful scan</dt><dd>${ago(s.monitoring.last_scan)}</dd><dt>Next scheduled scan</dt><dd>${until(s.monitoring.next_scan)}</dd>
-          <dt>Infrastructure cost</dt><dd>${esc(s.costs.infra_note)}</dd><dt>API costs</dt><dd>${esc(s.costs.api_note)}</dd></dl>
+          </dl>
       </div>
     </div>
     <div class="section-head"><h2>Departure airports</h2></div>

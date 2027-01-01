@@ -15,13 +15,13 @@ and surfaces only the genuinely exceptional ones in three categories:
 Error fares and last-minute offers are **filters** across categories, not separate pages.
 Nothing is ever booked or purchased automatically.
 
-![Overview – best opportunity, deals that may disappear soon and the latest exceptional deals](docs/screenshots/overview.jpg)
+![Overview: the best deal, deals that may disappear soon and the latest exceptional deals](docs/screenshots/overview.jpg)
 
 | Flight deals – error fares, long-haul and last minute | Cruises in the compact list view, complete trip cost |
 |---|---|
 | ![Flight deals](docs/screenshots/flight-deals.jpg) | ![Cruises list](docs/screenshots/cruises-list.jpg) |
 
-![Deal details – Search & book with the exact Skyscanner searches from the original post](docs/screenshots/deal-details.jpg)
+![Deal details: search & book with the exact Skyscanner searches from the original post](docs/screenshots/deal-details.jpg)
 
 <sub>Screenshots show real offers found on 20 Nov 2026; destination photos come from the deal sources and Wikimedia Commons.</sub>
 
@@ -44,7 +44,7 @@ Preferences → Automated scanning → Parse & normalise (EUR) → De-duplicate 
 | Persistent worker (APScheduler) with per-source intervals, retries, health tracking, expiry, link verification, daily re-scoring | Implemented & running |
 | De-duplication across sources, price-change detection, price history | Implemented |
 | Destination photography (feed images, else Wikipedia/Wikimedia Commons) | Live |
-| Dashboard: Overview, Flight Deals, Holiday Packages, Cruises + Flights, Saved, Alerts, Settings; Cards/List view; phone bottom navigation | Implemented, responsive |
+| Dashboard: Overview, Flights, Packages, Cruises, Saved, Alerts, Settings; Cards/List view; phone bottom navigation | Implemented, responsive |
 | **Search & book**: direct Skyscanner / Google Flights / Aviasales searches for every flight deal – the exact searches linked in the original post (affiliate redirects removed) plus searches built from the route and dates | Implemented & tested on live posts |
 | Aviasales "special offers" (abnormally low fares) from your home hubs | Needs key: Implemented, needs `TRAVELPAYOUTS_TOKEN` |
 | **From [airport]** picker on every deal page: all deals re-priced as trips from the airport you choose – no dates needed | Implemented |
