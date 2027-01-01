@@ -63,8 +63,8 @@ const NAV = [
 ];
 const CAT_META = {
   flight: { label: "Flights", sub: "Error fares, long-haul & premium cabins", page: "flights", icon: "flight" },
-  package: { label: "Holiday Packages", sub: "Flights + hotel from European operators", page: "packages", icon: "package" },
-  cruise: { label: "Cruises + Flights", sub: "Judged on complete trip cost", page: "cruises", icon: "cruise" },
+  package: { label: "Packages", sub: "Flights + hotel from European operators", page: "packages", icon: "package" },
+  cruise: { label: "Cruises", sub: "Judged on complete trip cost", page: "cruises", icon: "cruise" },
 };
 const state = { overview: null, counts: {}, filters: store.get("te-filters", {}), lastNotifId: store.get("te-last-notif", 0) };
 
